@@ -3,5 +3,3 @@ numpy
 pandas
 streamlit
 scikit-learn
-flight_common
-live_checks
