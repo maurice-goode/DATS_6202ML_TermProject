@@ -1,8 +1,7 @@
-streamlit
-scikit-learn>=1.6
-pandas
-numpy
-matplotlib
+json
 joblib
-requests
-tzdata
+numpy
+pandas
+streamlit
+flight_common
+live_checks
