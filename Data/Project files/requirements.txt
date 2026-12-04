@@ -1,7 +1,6 @@
-json
-joblib
-numpy
-pandas
 streamlit
-flight_common
-live_checks
+pandas
+numpy
+joblib
+scikit-learn==1.8.0
+requests
