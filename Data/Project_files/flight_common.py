@@ -21,13 +21,24 @@ from pandas.tseries.holiday import USFederalHolidayCalendar
 # --------------------------------------------------------------------------------------
 # Paths (override DATA_DIR with the FLIGHT_DATA_DIR environment variable if you like)
 # --------------------------------------------------------------------------------------
-DATA_DIR = Path(os.environ.get(
-    "FLIGHT_DATA_DIR",
-    r"C:\Users\gator\OneDrive\Documents\My Classes\FY27\Fall 2026"
-    r"\DATS 6202_Machine Learning I Algorithm Analysis\Final Project\Data"))
+# --------------------------------------------------------------------------------------
+# Paths (override DATA_DIR with the FLIGHT_DATA_DIR environment variable if desired)
+# --------------------------------------------------------------------------------------
+_HERE = Path(__file__).resolve().parent
+DATA_DIR = Path(os.environ.get("FLIGHT_DATA_DIR") or _HERE)
 INPUT_NAME = "bts_weather_2024_2025_clean_exploratory_revised_combined_sample.csv"
-ARTIFACT_DIR = DATA_DIR / "model_artifacts"          # everything train_models.py saves
-SCHEDULE_FILE = ARTIFACT_DIR / "schedule_lookup.csv"  # written by build_schedule.py
+
+_default_artifacts = DATA_DIR / "model_artifacts"
+ARTIFACT_DIR = (
+    _default_artifacts
+    if _default_artifacts.exists() or (DATA_DIR / "model_metadata.json").exists() is False
+    else DATA_DIR
+)
+SCHEDULE_FILE = (
+    ARTIFACT_DIR / "schedule_lookup.csv"
+    if (ARTIFACT_DIR / "schedule_lookup.csv").exists()
+    else DATA_DIR / "schedule_lookup.csv"
+)
 
 # --------------------------------------------------------------------------------------
 # AIRPORT REGION MAPPING (documented, used by the Layer 2 regional-disruption rule)
