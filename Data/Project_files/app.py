@@ -784,6 +784,8 @@ def main() -> None:
         for key in ("cancel", "delay"):
             t = meta["tasks"][key]
             st.write(f"**{t['label']}:** {t['selected_model']}")
+        st.write("**Typical arrival vs schedule:** Gradient boosting")
+        st.write("**Delay in minutes if delayed 15+ mins:** ridge regression")
         if sched_meta:
             st.write(f"**Schedule data through:** {sched_meta['latest_data_date']}")
             if sched_meta.get("is_sample"):
