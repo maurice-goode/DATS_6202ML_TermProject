@@ -1,0 +1,79 @@
+{
+  "created_utc": "2026-12-04T03:10:07+00:00",
+  "note": "Rebuilt from the partner's original models (scikit-learn 1.5.2) with identical settings, training rows and cutoff, using the scikit-learn version below so they load in this app.",
+  "scikit_learn": "1.8.0",
+  "cutoff_exclusive": "2025-08-10",
+  "test_period_start": "2025-08-10",
+  "test_period_end": "2025-12-31",
+  "test_metrics": {
+    "gradient_boosting_all_completed_flights": {
+      "flights": 18934,
+      "MAE": 24.449647145293945,
+      "RMSE": 60.670929327338754,
+      "bias": 9.694467243655577,
+      "baseline_training_mean": {
+        "MAE": 28.57588766995126,
+        "RMSE": 60.58741491366173,
+        "bias": -0.8011574039143511
+      },
+      "baseline_training_median": {
+        "MAE": 24.9031372134784,
+        "RMSE": 61.875391430241564,
+        "bias": 12.584556881799937
+      }
+    },
+    "ridge_flights_delayed_15_plus": {
+      "flights": 4144,
+      "MAE": 46.10246047378804,
+      "RMSE": 107.42752281509891,
+      "bias": 23.12631174835164,
+      "baseline_training_median": {
+        "MAE": 45.89937258687259,
+        "RMSE": 109.24902149177903,
+        "bias": 29.164333976833976
+      }
+    }
+  },
+  "gradient_boosting": {
+    "file": "partner_gb_weather_v1.joblib",
+    "inputs": [
+      "OP_UNIQUE_CARRIER",
+      "ORIGIN",
+      "DEST",
+      "departure_minutes",
+      "arrival_minutes",
+      "CRS_ELAPSED_TIME",
+      "DISTANCE",
+      "month",
+      "day_of_week",
+      "origin_temperature_2m_previous_day2",
+      "origin_precipitation_previous_day2",
+      "origin_snowfall_previous_day2",
+      "origin_wind_speed_10m_previous_day2",
+      "origin_cloud_cover_previous_day2",
+      "dest_temperature_2m_previous_day2",
+      "dest_precipitation_previous_day2",
+      "dest_snowfall_previous_day2",
+      "dest_wind_speed_10m_previous_day2",
+      "dest_cloud_cover_previous_day2"
+    ],
+    "training_rows": 75390,
+    "predicts": "arrival delay in minutes for any completed flight (negative = early)"
+  },
+  "ridge": {
+    "file": "partner_ridge_v1.joblib",
+    "inputs": [
+      "OP_UNIQUE_CARRIER",
+      "ORIGIN",
+      "DEST",
+      "departure_minutes",
+      "arrival_minutes",
+      "CRS_ELAPSED_TIME",
+      "DISTANCE",
+      "month",
+      "day_of_week"
+    ],
+    "training_rows": 17169,
+    "predicts": "arrival delay in minutes IF the flight is delayed 15+ minutes (floor of 15)"
+  }
+}

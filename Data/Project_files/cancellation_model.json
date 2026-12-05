@@ -1,0 +1,418 @@
+{
+  "model_name": "cancellation_model",
+  "purpose": "Probability that the flight is cancelled",
+  "target": "CANCELLED (1 = cancelled)",
+  "kind": "classifier",
+  "file": "cancellation_model.joblib",
+  "sha256": "0f8ed812b806d8dea685ea0dfd02322bb7d644425e5984f12597f09c009cb526",
+  "created_utc": "2026-11-25T03:20:46+00:00",
+  "libraries": {
+    "scikit-learn_used_for_training": "1.8.0",
+    "python_used_for_training": "3.14.0",
+    "also_needs": [
+      "joblib",
+      "pandas",
+      "numpy"
+    ],
+    "warning": "Load with the SAME scikit-learn version. Only load .joblib files from sources you trust: joblib files can run code when opened."
+  },
+  "how_to_load": [
+    "import joblib, pandas as pd",
+    "model = joblib.load('cancellation_model.joblib')",
+    "X = pd.DataFrame([one_row_dict])[columns_in_order]   # see 'input' below",
+    "result = model.predict_proba(X)[:, 1]"
+  ],
+  "input": {
+    "format": "pandas DataFrame with one row per flight; columns are read by NAME",
+    "columns_in_order": [
+      "OP_UNIQUE_CARRIER",
+      "ORIGIN",
+      "DEST",
+      "dep_hour",
+      "arr_hour",
+      "CRS_ELAPSED_TIME",
+      "DISTANCE",
+      "MONTH",
+      "dow",
+      "dom",
+      "is_weekend",
+      "days_to_holiday",
+      "near_holiday",
+      "origin_temperature_2m_previous_day2",
+      "origin_precipitation_previous_day2",
+      "origin_snowfall_previous_day2",
+      "origin_wind_speed_10m_previous_day2",
+      "origin_cloud_cover_previous_day2",
+      "dest_temperature_2m_previous_day2",
+      "dest_precipitation_previous_day2",
+      "dest_snowfall_previous_day2",
+      "dest_wind_speed_10m_previous_day2",
+      "dest_cloud_cover_previous_day2"
+    ],
+    "columns": [
+      {
+        "name": "OP_UNIQUE_CARRIER",
+        "type": "text",
+        "description": "BTS carrier code, for example AA, DL, UA",
+        "unit": ""
+      },
+      {
+        "name": "ORIGIN",
+        "type": "text",
+        "description": "Origin airport code (one of the 25 trained airports)",
+        "unit": ""
+      },
+      {
+        "name": "DEST",
+        "type": "text",
+        "description": "Destination airport code (one of the 25 trained airports)",
+        "unit": ""
+      },
+      {
+        "name": "dep_hour",
+        "type": "number",
+        "description": "Scheduled departure hour in LOCAL time, 0-23 (DEP_MINUTES // 60)",
+        "unit": "hour"
+      },
+      {
+        "name": "arr_hour",
+        "type": "number",
+        "description": "Scheduled arrival hour in LOCAL time, 0-23 (ARR_MINUTES // 60)",
+        "unit": "hour"
+      },
+      {
+        "name": "CRS_ELAPSED_TIME",
+        "type": "number",
+        "description": "Scheduled flight time (scheduled arrival minus scheduled departure, both in UTC)",
+        "unit": "minutes"
+      },
+      {
+        "name": "DISTANCE",
+        "type": "number",
+        "description": "Route distance",
+        "unit": "miles"
+      },
+      {
+        "name": "MONTH",
+        "type": "number",
+        "description": "Month of the travel date, 1-12",
+        "unit": ""
+      },
+      {
+        "name": "dow",
+        "type": "number",
+        "description": "Day of week of the travel date, 0 = Monday ... 6 = Sunday",
+        "unit": ""
+      },
+      {
+        "name": "dom",
+        "type": "number",
+        "description": "Day of the month, 1-31",
+        "unit": ""
+      },
+      {
+        "name": "is_weekend",
+        "type": "number",
+        "description": "1 if Saturday or Sunday, otherwise 0",
+        "unit": ""
+      },
+      {
+        "name": "days_to_holiday",
+        "type": "number",
+        "description": "Days to the nearest US federal holiday (pandas USFederalHolidayCalendar)",
+        "unit": "days"
+      },
+      {
+        "name": "near_holiday",
+        "type": "number",
+        "description": "1 if within 3 days of a US federal holiday, otherwise 0",
+        "unit": ""
+      },
+      {
+        "name": "origin_temperature_2m_previous_day2",
+        "type": "number",
+        "description": "Open-Meteo forecast of temperature_2m for the origin airport at the scheduled DEPARTURE hour (UTC hour, rounded down). Use the 'previous_day2' forecast: the version issued about 48 hours earlier, NOT observed weather.",
+        "unit": "degrees Celsius"
+      },
+      {
+        "name": "origin_precipitation_previous_day2",
+        "type": "number",
+        "description": "Open-Meteo forecast of precipitation for the origin airport at the scheduled DEPARTURE hour (UTC hour, rounded down). Use the 'previous_day2' forecast: the version issued about 48 hours earlier, NOT observed weather.",
+        "unit": "mm per hour"
+      },
+      {
+        "name": "origin_snowfall_previous_day2",
+        "type": "number",
+        "description": "Open-Meteo forecast of snowfall for the origin airport at the scheduled DEPARTURE hour (UTC hour, rounded down). Use the 'previous_day2' forecast: the version issued about 48 hours earlier, NOT observed weather.",
+        "unit": "cm per hour"
+      },
+      {
+        "name": "origin_wind_speed_10m_previous_day2",
+        "type": "number",
+        "description": "Open-Meteo forecast of wind_speed_10m for the origin airport at the scheduled DEPARTURE hour (UTC hour, rounded down). Use the 'previous_day2' forecast: the version issued about 48 hours earlier, NOT observed weather.",
+        "unit": "km/h"
+      },
+      {
+        "name": "origin_cloud_cover_previous_day2",
+        "type": "number",
+        "description": "Open-Meteo forecast of cloud_cover for the origin airport at the scheduled DEPARTURE hour (UTC hour, rounded down). Use the 'previous_day2' forecast: the version issued about 48 hours earlier, NOT observed weather.",
+        "unit": "percent, clip to 0-100"
+      },
+      {
+        "name": "dest_temperature_2m_previous_day2",
+        "type": "number",
+        "description": "Open-Meteo forecast of temperature_2m for the destination airport at the scheduled ARRIVAL hour (UTC hour, rounded down). Use the 'previous_day2' forecast: the version issued about 48 hours earlier, NOT observed weather.",
+        "unit": "degrees Celsius"
+      },
+      {
+        "name": "dest_precipitation_previous_day2",
+        "type": "number",
+        "description": "Open-Meteo forecast of precipitation for the destination airport at the scheduled ARRIVAL hour (UTC hour, rounded down). Use the 'previous_day2' forecast: the version issued about 48 hours earlier, NOT observed weather.",
+        "unit": "mm per hour"
+      },
+      {
+        "name": "dest_snowfall_previous_day2",
+        "type": "number",
+        "description": "Open-Meteo forecast of snowfall for the destination airport at the scheduled ARRIVAL hour (UTC hour, rounded down). Use the 'previous_day2' forecast: the version issued about 48 hours earlier, NOT observed weather.",
+        "unit": "cm per hour"
+      },
+      {
+        "name": "dest_wind_speed_10m_previous_day2",
+        "type": "number",
+        "description": "Open-Meteo forecast of wind_speed_10m for the destination airport at the scheduled ARRIVAL hour (UTC hour, rounded down). Use the 'previous_day2' forecast: the version issued about 48 hours earlier, NOT observed weather.",
+        "unit": "km/h"
+      },
+      {
+        "name": "dest_cloud_cover_previous_day2",
+        "type": "number",
+        "description": "Open-Meteo forecast of cloud_cover for the destination airport at the scheduled ARRIVAL hour (UTC hour, rounded down). Use the 'previous_day2' forecast: the version issued about 48 hours earlier, NOT observed weather.",
+        "unit": "percent, clip to 0-100"
+      }
+    ],
+    "known_categories": {
+      "OP_UNIQUE_CARRIER": [
+        "9E",
+        "AA",
+        "AS",
+        "B6",
+        "DL",
+        "F9",
+        "G4",
+        "MQ",
+        "NK",
+        "OH",
+        "OO",
+        "UA",
+        "WN",
+        "YX"
+      ],
+      "ORIGIN": [
+        "ABQ",
+        "ATL",
+        "AUS",
+        "BNA",
+        "BOS",
+        "BWI",
+        "CLT",
+        "DEN",
+        "DFW",
+        "DTW",
+        "IAH",
+        "JFK",
+        "LAX",
+        "MCI",
+        "MCO",
+        "MIA",
+        "MSP",
+        "ORD",
+        "PHL",
+        "PHX",
+        "PIT",
+        "SAT",
+        "SEA",
+        "SFO",
+        "STL"
+      ],
+      "DEST": [
+        "ABQ",
+        "ATL",
+        "AUS",
+        "BNA",
+        "BOS",
+        "BWI",
+        "CLT",
+        "DEN",
+        "DFW",
+        "DTW",
+        "IAH",
+        "JFK",
+        "LAX",
+        "MCI",
+        "MCO",
+        "MIA",
+        "MSP",
+        "ORD",
+        "PHL",
+        "PHX",
+        "PIT",
+        "SAT",
+        "SEA",
+        "SFO",
+        "STL"
+      ]
+    },
+    "category_note": "An airport or carrier not in known_categories is ignored (treated as unknown), which makes the prediction less reliable."
+  },
+  "output": {
+    "method": "predict_proba",
+    "how_to_read": "model.predict_proba(X)[:, 1] is the probability of the event (1), already calibrated",
+    "range": "0 to 1"
+  },
+  "training": {
+    "source_file": "bts_weather_2024_2025_clean_exploratory_revised_combined_sample.csv",
+    "trained_on_sample_file": true,
+    "train_date_range": [
+      "2024-01-20",
+      "2025-08-09"
+    ],
+    "test_date_range": [
+      "2025-08-10",
+      "2025-12-31"
+    ],
+    "split": "chronological 80/20 on whole dates",
+    "cross_validation": "4 expanding-window date-based folds inside the training part",
+    "model_family": "Random forest (selected by date-based cross-validation PR AUC), probabilities calibrated with sigmoid calibration",
+    "class_weight_during_training": "balanced",
+    "training_rows": 76387,
+    "test_rows": 19159,
+    "event_rate_in_training": 0.010996635553170042,
+    "event_rate_in_test": 0.010125789446213267
+  },
+  "performance": {
+    "selected_model_test_metrics": {
+      "PR_AUC": 0.0162603161693513,
+      "ROC_AUC": 0.5984648878427706,
+      "Brier": 0.010250916729927728,
+      "LogLoss": 0.05806320249764969,
+      "ECE": 0.005402129219863645,
+      "Brier_base_rate_only": 0.010024016207246224,
+      "LogLoss_base_rate_only": 0.05661456951041717
+    },
+    "all_compared_models_test_metrics": {
+      "Decision tree": {
+        "PR_AUC": 0.018249776460219976,
+        "ROC_AUC": 0.6128081843656655,
+        "Brier": 0.010004514261256783,
+        "LogLoss": 0.055858308972742944,
+        "ECE": 0.0028522934927852424,
+        "Brier_base_rate_only": 0.010024016207246224,
+        "LogLoss_base_rate_only": 0.05661456951041717
+      },
+      "Random forest": {
+        "PR_AUC": 0.0162603161693513,
+        "ROC_AUC": 0.5984648878427706,
+        "Brier": 0.010250916729927728,
+        "LogLoss": 0.05806320249764969,
+        "ECE": 0.005402129219863645,
+        "Brier_base_rate_only": 0.010024016207246224,
+        "LogLoss_base_rate_only": 0.05661456951041717
+      },
+      "Gradient boosting": {
+        "PR_AUC": 0.017811492670691976,
+        "ROC_AUC": 0.5726642404211774,
+        "Brier": 0.010018518398062977,
+        "LogLoss": 0.05686395535732594,
+        "ECE": 0.0030108602653216073,
+        "Brier_base_rate_only": 0.010024016207246224,
+        "LogLoss_base_rate_only": 0.05661456951041717
+      }
+    },
+    "cross_validation": [
+      {
+        "model": "Decision tree",
+        "CV_PR_AUC": 0.017371556424406638,
+        "CV_PR_AUC_std": 0.004908795851196568,
+        "CV_ROC_AUC": 0.6108441062818377,
+        "best_params": {
+          "max_depth": 6,
+          "min_samples_leaf": 100
+        }
+      },
+      {
+        "model": "Random forest",
+        "CV_PR_AUC": 0.034391050985049715,
+        "CV_PR_AUC_std": 0.0168755209089265,
+        "CV_ROC_AUC": 0.7308418224826356,
+        "best_params": {
+          "max_depth": 14,
+          "min_samples_leaf": 60
+        }
+      },
+      {
+        "model": "Gradient boosting",
+        "CV_PR_AUC": 0.025722429400210085,
+        "CV_PR_AUC_std": 0.0033490706386865177,
+        "CV_ROC_AUC": 0.68149063725596,
+        "best_params": {
+          "max_depth": 4,
+          "max_iter": 100
+        }
+      }
+    ],
+    "metric_notes": "PR_AUC and ROC_AUC: higher is better. Brier, LogLoss and ECE: lower is better. *_base_rate_only = score of a model that always predicts the average rate."
+  },
+  "risk_thresholds": {
+    "moderate": 0.016494953329755063,
+    "high": 0.032989906659510126,
+    "rule": "Moderate >= 1.5x and High >= 3.0x the training base rate",
+    "observed_rate_in_each_band_on_test_dates": {
+      "Low": {
+        "flights": 16389,
+        "observed_rate": 0.008481298431875037
+      },
+      "Moderate": {
+        "flights": 1625,
+        "observed_rate": 0.018461538461538463
+      },
+      "High": {
+        "flights": 1145,
+        "observed_rate": 0.021834061135371178
+      }
+    }
+  },
+  "limitations": [
+    "Trained on 25 US airports and the carriers in known_categories, for flights scheduled at least 24 hours ahead.",
+    "Weather inputs must be FORECAST values (Open-Meteo 'previous_day2' definition) in the stated units. Observed weather would make predictions look better than they can be live.",
+    "The model does not know about live events such as FAA ground stops; those are checked separately.",
+    "If trained_on_sample_file is true, retrain on the full data before relying on these scores."
+  ],
+  "example": {
+    "flight": "2025-10-05 B61498 DEN-JFK",
+    "input_row": {
+      "OP_UNIQUE_CARRIER": "B6",
+      "ORIGIN": "DEN",
+      "DEST": "JFK",
+      "dep_hour": 11,
+      "arr_hour": 17,
+      "CRS_ELAPSED_TIME": 228.0,
+      "DISTANCE": 1626.0,
+      "MONTH": 10,
+      "dow": 6,
+      "dom": 5,
+      "is_weekend": 1,
+      "days_to_holiday": 8.0,
+      "near_holiday": 0,
+      "origin_temperature_2m_previous_day2": 16.6,
+      "origin_precipitation_previous_day2": 0.0,
+      "origin_snowfall_previous_day2": 0.0,
+      "origin_wind_speed_10m_previous_day2": 12.8,
+      "origin_cloud_cover_previous_day2": 0.0,
+      "dest_temperature_2m_previous_day2": 25.3,
+      "dest_precipitation_previous_day2": 0.0,
+      "dest_snowfall_previous_day2": 0.0,
+      "dest_wind_speed_10m_previous_day2": 15.4,
+      "dest_cloud_cover_previous_day2": 0.0
+    },
+    "expected_output": 0.0033411734145157605
+  }
+}

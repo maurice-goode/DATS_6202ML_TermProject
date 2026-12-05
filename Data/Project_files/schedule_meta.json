@@ -1,0 +1,11 @@
+{
+  "latest_data_date": "2025-12-31",
+  "lookback_days": 56,
+  "source_files": [
+    "bts_weather_2024_2025_clean_exploratory_revised.csv",
+    "bts_weather_2024_2025_clean_exploratory_revised_2.csv"
+  ],
+  "is_sample": false,
+  "built_on": "2026-11-20",
+  "rows": 111650
+}
