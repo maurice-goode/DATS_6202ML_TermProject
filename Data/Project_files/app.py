@@ -350,7 +350,7 @@ def render_prediction_results(art: dict, meta: dict) -> None:
             )
             ridge_min = partner_est["delay_if_delayed_min"]
             r3c2.metric("Model estimate, if delayed", f"{ridge_min:.0f} min")
-            r3c2.caption("Ridge model (no weather). Compare with the median and 80th percentile above.")
+            r3c2.caption("Compare with the median and 80th percentile above.")
             if abs(p50 - ridge_min) >= 15:
                 st.caption(
                     f"The two delay-minutes models differ by {abs(p50 - ridge_min):.0f} min for this flight, so treat "
@@ -784,8 +784,7 @@ def main() -> None:
         for key in ("cancel", "delay"):
             t = meta["tasks"][key]
             st.write(f"**{t['label']}:** {t['selected_model']}")
-        st.write("**Typical arrival vs schedule:** Gradient boosting")
-        st.write("**Delay in minutes if delayed 15+ mins:** Ridge regression")
+        st.write("**Delay in minutes if delayed 15+ mins:** Gradient boosting")
         if sched_meta:
             st.write(f"**Schedule data through:** {sched_meta['latest_data_date']}")
             if sched_meta.get("is_sample"):
