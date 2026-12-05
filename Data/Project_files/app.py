@@ -438,7 +438,7 @@ def render_prediction_results(art: dict, meta: dict) -> None:
                     [
                         ("Median delay if delayed (first model)", mm["p50"]["MAE"], mm["baseline_train_median_MAE"],
                          meta["tasks"]["minutes"]["test_rows"]),
-                        ("Ridge, delay if delayed (second model)", r["MAE"], r["baseline_training_median"]["MAE"], r["flights"]),
+                        ("Gradient Boosting, delay if delayed (second model)", r["MAE"], r["baseline_training_median"]["MAE"], r["flights"]),
                         ("Gradient boosting, any completed flight (second model)", g["MAE"],
                          g["baseline_training_median"]["MAE"], g["flights"]),
                     ],
