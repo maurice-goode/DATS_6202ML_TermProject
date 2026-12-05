@@ -1,5 +1,5 @@
 {
-  "created_utc": "2026-12-04T03:06:24+00:00",
+  "created_utc": "2026-12-05T12:26:05+00:00",
   "sklearn_version": "1.8.0",
   "python_version": "3.14.0",
   "source_file": "bts_weather_2024_2025_clean_exploratory_revised_combined_sample.csv",
@@ -204,9 +204,9 @@
         "Random forest": {
           "PR_AUC": 0.0162603161693513,
           "ROC_AUC": 0.5984648878427706,
-          "Brier": 0.01025091672992773,
+          "Brier": 0.010250916729927728,
           "LogLoss": 0.05806320249764969,
-          "ECE": 0.005402129219863649,
+          "ECE": 0.005402129219863647,
           "Brier_base_rate_only": 0.010024016207246224,
           "LogLoss_base_rate_only": 0.05661456951041717
         },
@@ -297,7 +297,7 @@
           "ROC_AUC": 0.6667846390653185,
           "Brier": 0.16286293807790145,
           "LogLoss": 0.50224132216357,
-          "ECE": 0.040637660046915686,
+          "ECE": 0.04063766004691569,
           "Brier_base_rate_only": 0.17104209258718686,
           "LogLoss_base_rate_only": 0.5256941320082618
         },
