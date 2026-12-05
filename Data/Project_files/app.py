@@ -415,15 +415,15 @@ def render_prediction_results(art: dict, meta: dict) -> None:
             pd.DataFrame(
                 [
                     ("Question answered", "Cancelled? Delayed 15+ min? Median and 80th-percentile minutes if delayed",
-                     "Typical arrival vs schedule (gradient boosting); minutes if delayed (Ridge)"),
+                     "Minutes if delayed (Gradient boosting)"),
                     ("Flights used for training", "Cancellation: all flights. Delay: completed flights. Minutes: delayed flights only",
-                     "Gradient boosting: all completed flights. Ridge: delayed flights only"),
+                     "Gradient boosting: all completed flights & delayed flights"),
                     ("Inputs", "23, including holiday and weekend flags and 10 weather forecasts",
-                     "19 with weather (gradient boosting) or 9 without (Ridge)"),
+                     "19 with weather (gradient boosting)"),
                     ("Scheduled times", "Whole hours (0-23)", "Minutes after midnight"),
                     ("Output type", "Calibrated probabilities; median and 80th percentile", "Single minute estimates")
                 ],
-                columns=["Aspect", "Tree Classification & Gradient Boosting models", "Tree Classification & Ridge Regression models"],
+                columns=["Aspect", "Tree Classification & Gradient Boosting models", "Gradient Boosting Regression models"],
             ),
             hide_index=True,
             use_container_width=True,
