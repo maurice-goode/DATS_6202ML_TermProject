@@ -338,7 +338,7 @@ def render_prediction_results(art: dict, meta: dict) -> None:
         r2c2.caption("Only 1 in 5 delayed flights is expected to be later than this.")
 
         # Partner models: a second opinion on delay minutes (separate models and inputs)
-        st.markdown("**Second opinion: partner's delay-minutes models**")
+        st.markdown("**Second model: Delay in minutes models**")
         if partner_est is None:
             st.caption(f"Not shown: {partner_msg}.")
         else:
@@ -346,11 +346,11 @@ def render_prediction_results(art: dict, meta: dict) -> None:
             gb_min = partner_est["typical_arrival_vs_schedule_min"]
             r3c1.metric("Typical arrival vs schedule", f"{abs(gb_min):.0f} min {'late' if gb_min >= 0 else 'early'}")
             r3c1.caption(
-                "Partner gradient boosting with weather. Covers any flight that operates, so early arrivals count."
+                "Gradient boosting with weather. Covers any flight that operates, so early arrivals count."
             )
             ridge_min = partner_est["delay_if_delayed_min"]
-            r3c2.metric("Partner estimate, if delayed", f"{ridge_min:.0f} min")
-            r3c2.caption("Partner Ridge model (no weather). Compare with the median and 80th percentile above.")
+            r3c2.metric("Model estimate, if delayed", f"{ridge_min:.0f} min")
+            r3c2.caption("Ridge model (no weather). Compare with the median and 80th percentile above.")
             if abs(p50 - ridge_min) >= 15:
                 st.caption(
                     f"The two delay-minutes models differ by {abs(p50 - ridge_min):.0f} min for this flight, so treat "
@@ -365,7 +365,7 @@ def render_prediction_results(art: dict, meta: dict) -> None:
         )
 
     # Expandable model diagnostics & decision tree path (your existing logic)
-    with st.expander("Selected model performance (held-out test dates)", expanded=False):
+    with st.expander("First model performance (held-out test dates)", expanded=False):
         st.write(
             f"Models were trained on **{meta['train_date_range'][0]} to {meta['train_date_range'][1]}** and "
             f"tested on **{meta['test_date_range'][0]} to {meta['test_date_range'][1]}** "
@@ -406,7 +406,7 @@ def render_prediction_results(art: dict, meta: dict) -> None:
             "how long a delay lasts."
         )
 
-    with st.expander("Partner models: comparison and differences", expanded=False):
+    with st.expander("Second models: comparison and differences", expanded=False):
         bundle, _ = load_partner()
         info = bundle["info"] if bundle else {}
         mm = meta["tasks"]["minutes"]["metrics"]
@@ -421,10 +421,9 @@ def render_prediction_results(art: dict, meta: dict) -> None:
                     ("Inputs", "23, including holiday and weekend flags and 10 weather forecasts",
                      "19 with weather (gradient boosting) or 9 without (Ridge)"),
                     ("Scheduled times", "Whole hours (0-23)", "Minutes after midnight"),
-                    ("Output type", "Calibrated probabilities; median and 80th percentile", "Single minute estimates"),
-                    ("Scikit-learn version", meta.get("sklearn_version", ""), "Originally 1.5.2; rebuilt to match this app"),
+                    ("Output type", "Calibrated probabilities; median and 80th percentile", "Single minute estimates")
                 ],
-                columns=["Aspect", "This project's models", "Partner's models"],
+                columns=["Aspect", "Tree Classification & Gradient Boosting models", "Tree Classification & Ridge Regression models"],
             ),
             hide_index=True,
             use_container_width=True,
@@ -437,10 +436,10 @@ def render_prediction_results(art: dict, meta: dict) -> None:
             st.dataframe(
                 pd.DataFrame(
                     [
-                        ("Median delay if delayed (this project)", mm["p50"]["MAE"], mm["baseline_train_median_MAE"],
+                        ("Median delay if delayed (first model)", mm["p50"]["MAE"], mm["baseline_train_median_MAE"],
                          meta["tasks"]["minutes"]["test_rows"]),
-                        ("Ridge, delay if delayed (partner)", r["MAE"], r["baseline_training_median"]["MAE"], r["flights"]),
-                        ("Gradient boosting, any completed flight (partner)", g["MAE"],
+                        ("Ridge, delay if delayed (second model)", r["MAE"], r["baseline_training_median"]["MAE"], r["flights"]),
+                        ("Gradient boosting, any completed flight (second model)", g["MAE"],
                          g["baseline_training_median"]["MAE"], g["flights"]),
                     ],
                     columns=["Model", "Average miss (min)", "Always guessing the median (min)", "Test flights"],
@@ -454,8 +453,8 @@ def render_prediction_results(art: dict, meta: dict) -> None:
                 "test flights and are directly comparable; the third covers all completed flights."
             )
         st.caption(
-            "The partner's logistic regression and decision tree were not included, so cancellation and "
-            "delay probabilities come only from this project's models."
+            "The second model's logistic regression and decision tree were not included, so cancellation and "
+            "delay probabilities come only from first model."
         )
 
     with st.expander("Simplified decision explanation", expanded=False):
